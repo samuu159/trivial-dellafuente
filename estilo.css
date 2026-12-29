@@ -1,0 +1,82 @@
+:root{color-scheme:dark;--azul:#17368f;--noche:#0f2566;--claro:#2b4fb8;--cal:#fff;--tinta:#101c47;--agua:#37bfae;--miel:#f6b93b;--mal:#e8543f;--sub:#cdd8ff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--azul);color:var(--cal);font:17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,.num{font-family:"Reem Kufi",Figtree,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button,a.boton{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--miel);outline-offset:3px}
+#app{min-height:100%;max-width:540px;margin:auto;display:flex;flex-direction:column;
+ padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.boton{display:block;width:100%;min-height:54px;padding:14px 20px;border-radius:14px;background:var(--miel);color:var(--tinta);font-weight:700;font-size:18px;text-align:center;text-decoration:none}
+.boton:active{transform:scale(.98)}
+.boton.dos{background:var(--noche);color:var(--cal)}
+.boton[disabled]{background:var(--claro);color:var(--sub);cursor:default}
+.fila{display:flex;gap:10px}
+
+/* inicio */
+.cab{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.cab h1{font-size:clamp(30px,8.6vw,40px)}
+.cuenta{flex:none;text-align:right;font-size:14px;line-height:1.2;color:var(--sub)}
+.cuenta .num{display:block;font-size:38px;color:var(--miel)}
+.mosaico{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px -20px;background:var(--agua);padding:0}
+.tesela{position:relative;aspect-ratio:1;padding:0;display:block}
+.tesela svg{display:block;width:100%;height:100%;overflow:visible}
+.tesela .num{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,9vw,44px)}
+.tesela .f{fill:var(--noche)}.tesela .l{fill:none;stroke:var(--claro);stroke-width:2}.tesela .c{fill:none}
+.tesela{color:#8ea6ec}
+.abierta{color:var(--tinta)}.abierta .f{fill:var(--cal)}.abierta .l{stroke:var(--agua)}
+.hecha{color:var(--tinta)}.hecha .f{fill:var(--miel)}.hecha .l{stroke:var(--cal)}.hecha .c{fill:#ffd57a}
+.pleno .c{fill:var(--cal)}
+.sel .l{stroke:var(--mal);stroke-width:4}
+.tesela:focus-visible{outline-offset:-6px}
+.ficha h2{font-size:27px}
+.ficha p{color:var(--sub);margin:4px 0 16px}
+.ficha .boton+.boton{margin-top:10px}
+.pista{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--noche);font-size:15px;color:var(--sub)}
+.pista b{color:var(--cal)}
+.pie{margin-top:22px;font-size:13px;color:var(--sub);text-align:center}
+.pie button{text-decoration:underline;min-height:44px;padding:0 8px}
+
+/* partida */
+.barra{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.salir{flex:none;width:44px;height:44px;margin-left:-12px;display:grid;place-items:center}
+.pasos{flex:1;display:flex;gap:5px}
+.pasos i{flex:1;height:8px;border-radius:4px;background:var(--claro)}
+.pasos .si{background:var(--agua)}.pasos .no{background:var(--mal)}.pasos .ya{background:var(--cal)}
+.puntos{flex:none;font-size:22px;min-width:44px;text-align:right}
+.enun{font-size:clamp(25px,7vw,32px);margin-bottom:22px}
+.cenefa{flex:1 1 0;min-height:0;max-height:260px;margin:0 -20px 22px;background:var(--agua) var(--cenefa) center/130px 130px}
+.ops{display:grid;gap:10px;margin-top:auto}
+.op{width:100%;min-height:58px;padding:12px 18px;border-radius:14px;background:var(--cal);color:var(--tinta);font-weight:600;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.op:active{transform:scale(.985)}
+.op[disabled]{cursor:default;opacity:.5}
+.op.bien{background:var(--agua);opacity:1}.op.mal{background:var(--mal);color:#fff;opacity:1}
+.op svg{flex:none}
+.tras{margin-top:16px}
+.tras p{margin-bottom:14px}
+.tras p b{font-size:19px;display:block}
+.disco{position:relative;width:min(56vw,230px);aspect-ratio:1;margin:0 auto 12px;display:block;padding:0;color:var(--tinta)}
+.disco svg{width:100%;height:100%;display:block}
+.disco .f{fill:var(--miel)}.disco .aro{fill:none;stroke:var(--cal);stroke-width:4;stroke-dasharray:100;stroke-dashoffset:100}
+.disco .ico{fill:var(--tinta)}
+.disco img{position:absolute;inset:21%;width:58%;height:58%;object-fit:cover;border-radius:8px}
+.mas{align-self:center;min-height:44px;padding:0 14px;margin-bottom:14px;color:var(--sub);text-decoration:underline;font-size:16px}
+.mas[disabled]{text-decoration:none;cursor:default}
+
+/* final */
+.res{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+.res .tesela{width:min(62vw,260px);margin:0 auto}
+.res .tesela .num{font-size:52px}
+.res h1{font-size:38px}.res>p{color:var(--sub);max-width:34ch;margin:0 auto 8px}
+.res .boton{margin-top:0}
+.fuente{width:100%;max-width:440px;margin:0 auto}
+.fuente path{fill:none;stroke:var(--sub);stroke-width:5;stroke-linecap:round;stroke-dasharray:14 12;animation:agua 1s linear infinite}
+.fuente .g{stroke:var(--cal);stroke-width:8}
+@keyframes agua{to{stroke-dashoffset:-26}}
+.cita{font-size:19px;color:var(--cal)!important}
+@media(prefers-reduced-motion:no-preference){
+ .abierta.sel svg{animation:late 2.4s ease-in-out infinite}@keyframes late{50%{transform:scale(.95)}}
+ .res .hecha svg{animation:cae .6s cubic-bezier(.2,1.4,.4,1)}@keyframes cae{from{transform:scale(.3) rotate(-45deg)}}
+}
+@media(prefers-reduced-motion:reduce){.fuente path{animation:none}}
