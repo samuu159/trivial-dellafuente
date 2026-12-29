@@ -33,7 +33,7 @@ function inicio(){
   calla();
   if(sel!=='c'&&!abierto(sel))sel=0;
   const d=dias(),n=total();
-  app.innerHTML=`<header class="cab"><h1>${CONFIG.nombre?esc(CONFIG.nombre)+', ¿cuánto':'¿Cuánto'} sabes de Dellafuente?</h1>
+  app.innerHTML=`<header class="cab"><h1>${esc(CONFIG.titulo)}</h1>
    ${d>=0?`<p class="cuenta"><span class="num">${d||'Hoy'}</span>${d?(d===1?'día':'días')+' para<br>el concierto':'es el<br>concierto'}</p>`:''}</header>
    <div class="mosaico">${ORDEN.map(i=>{
      const c=i==='c';
@@ -55,7 +55,7 @@ function ficha(){
   const f=$('.ficha'),n=total();
   let h,ir;
   if(sel==='c'){
-    h=n===8?`<h2>El concierto</h2><p>Has completado el mosaico. Esto es tuyo.</p><button class="boton" id="ir">Abrir</button>`
+    h=n===8?`<h2>El concierto</h2><p>Has completado los 8 niveles.</p><button class="boton" id="ir">Abrir</button>`
       :`<h2>La estrella del centro</h2><p>Se abre al superar los ocho niveles. ${n===7?'Solo te falta uno.':`Te faltan ${8-n}.`}</p><button class="boton" disabled>Todavía no</button>`;
     ir=concierto;
   }else{
